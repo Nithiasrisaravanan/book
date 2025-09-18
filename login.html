@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .login-card {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <div class="login-card w-full max-w-sm bg-white rounded-xl overflow-hidden shadow-lg p-8">
+        <h2 class="text-3xl font-bold text-center text-gray-800 mb-2">Welcome Back</h2>
+        <p class="text-center text-gray-500 mb-8">Sign in to your account</p>
+
+        <form id="loginForm" class="space-y-6">
+            <div>
+                <label for="username" class="block text-sm font-medium text-gray-700">Username</label>
+                <input type="text" id="username" name="username" class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" required>
+            </div>
+            
+            <div>
+                <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                <input type="password" id="password" name="password" class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" required>
+            </div>
+            
+            <div id="message-box" class="hidden px-4 py-3 rounded-lg text-sm" role="alert"></div>
+
+            <button type="submit" class="w-full bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-300">
+                Log In
+            </button>
+        </form>
+
+        <p class="mt-6 text-center text-sm text-gray-500">
+            Don't have an account? <a href="#" class="font-medium text-blue-600 hover:text-blue-500">Sign up</a>
+        </p>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const messageBox = document.getElementById('message-box');
+            
+            // Clear previous messages
+            messageBox.textContent = '';
+            messageBox.className = 'hidden px-4 py-3 rounded-lg text-sm';
+
+            // Simple validation (can be replaced with a real API call)
+            if (username === "user" && password === "password") {
+                messageBox.classList.remove('hidden');
+                messageBox.classList.add('bg-green-100', 'text-green-800');
+                messageBox.textContent = 'Login successful! Redirecting...';
+                
+                // In a real app, you would redirect to a new page here.
+                // For this example, we'll just show the message for 2 seconds.
+                setTimeout(() => {
+                    // Example of a client-side redirect
+                    // window.location.href = "/dashboard";
+                }, 2000);
+
+            } else {
+                messageBox.classList.remove('hidden');
+                messageBox.classList.add('bg-red-100', 'text-red-800');
+                messageBox.textContent = 'Invalid username or password.';
+            }
+        });
+    </script>
+</body>
+</html>
